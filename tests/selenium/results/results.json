@@ -1,0 +1,164 @@
+[
+  {
+    "id": "TC01",
+    "technique": "Equivalence Partitioning",
+    "title": "Register with valid data",
+    "input": "username=alice9003915, email=alice9003915@test.com, password=Passw0rd!",
+    "expected": "Flash \"Congratulations, you are now a registered user!\" and redirect to /auth/login",
+    "actual": "Success message shown, redirected to /auth/login",
+    "status": "PASS"
+  },
+  {
+    "id": "TC02",
+    "technique": "Equivalence Partitioning",
+    "title": "Register with invalid email format",
+    "input": "username=bad9003915, email=not-an-email, password=Passw0rd!",
+    "expected": "Error \"Invalid email address.\" and stays on /auth/register",
+    "actual": "Validation error shown, user not created",
+    "status": "PASS"
+  },
+  {
+    "id": "TC03",
+    "technique": "Equivalence Partitioning",
+    "title": "Register with mismatching passwords",
+    "input": "password=Passw0rd!, password2=Different1",
+    "expected": "Error \"Field must be equal to password.\" and stays on /auth/register",
+    "actual": "Mismatch error shown",
+    "status": "PASS"
+  },
+  {
+    "id": "TC04",
+    "technique": "Boundary Value Analysis",
+    "title": "Post of exactly 140 characters (upper boundary)",
+    "input": "post body = 140 x \"a\"",
+    "expected": "Post accepted: \"Your post is now live!\"",
+    "actual": "Post accepted",
+    "status": "PASS"
+  },
+  {
+    "id": "TC05",
+    "technique": "Boundary Value Analysis",
+    "title": "Post of 141 characters (just above upper boundary)",
+    "input": "post body = 141 x \"b\" (client-side maxlength removed to reach server validation)",
+    "expected": "Rejected by server: \"Field must be between 1 and 140 characters long.\"",
+    "actual": "Server-side length validation error shown",
+    "status": "PASS"
+  },
+  {
+    "id": "TC06",
+    "technique": "Boundary Value Analysis",
+    "title": "Empty post (0 characters, below lower boundary)",
+    "input": "post body = \"\" (browser required-attribute active)",
+    "expected": "Submit blocked by browser validation; no \"Your post is now live!\" message",
+    "actual": "Post not created (blocked by HTML5 required validation)",
+    "status": "PASS"
+  },
+  {
+    "id": "TC07",
+    "technique": "Decision Table",
+    "title": "Login: valid username + valid password (Rule R1)",
+    "input": "username=alice9003915, password=Passw0rd!",
+    "expected": "Logged in, redirected to home page \"Hi, <user>!\"",
+    "actual": "Logged in, home page shown",
+    "status": "PASS"
+  },
+  {
+    "id": "TC08",
+    "technique": "Decision Table",
+    "title": "Login: valid username + wrong password (Rule R2)",
+    "input": "username=alice9003915, password=WrongPass1",
+    "expected": "Flash \"Invalid username or password\", stays on login",
+    "actual": "Rejected with error message",
+    "status": "PASS"
+  },
+  {
+    "id": "TC09",
+    "technique": "Decision Table",
+    "title": "Login: unknown username (Rule R3)",
+    "input": "username=ghost9003915, password=Passw0rd!",
+    "expected": "Flash \"Invalid username or password\"",
+    "actual": "Rejected with error message",
+    "status": "PASS"
+  },
+  {
+    "id": "TC10",
+    "technique": "Decision Table",
+    "title": "Login: empty username, valid password (Rule R4)",
+    "input": "username=\"\", password=Passw0rd! (client-side required removed to reach server validation)",
+    "expected": "Server error \"This field is required.\", not logged in",
+    "actual": "Server-side required-field error shown",
+    "status": "PASS"
+  },
+  {
+    "id": "TC11",
+    "technique": "State Transition",
+    "title": "Logged-out -> protected page redirects to login",
+    "input": "GET /index while logged out",
+    "expected": "Redirect to /auth/login?next=%2Findex",
+    "actual": "Redirected to login with next param",
+    "status": "PASS"
+  },
+  {
+    "id": "TC12",
+    "technique": "State Transition",
+    "title": "Logged-in -> logout -> protected page blocked again",
+    "input": "login as alice9003915, GET /auth/logout, GET /explore",
+    "expected": "After logout /explore redirects to login (state: Logged-out)",
+    "actual": "Session ended; protected page redirected to login",
+    "status": "PASS"
+  },
+  {
+    "id": "TC13",
+    "technique": "Scenario-Based",
+    "title": "End-to-end: register -> login -> post -> follow user",
+    "input": "register bob9003915 and carol9003915; bob9003915 posts; carol9003915 follows bob9003915",
+    "expected": "carol9003915 sees \"You are following bob9003915!\" and bob9003915's post on home feed",
+    "actual": "Follow succeeded and followed user post visible in feed",
+    "status": "PASS"
+  },
+  {
+    "id": "TC14",
+    "technique": "Error Guessing",
+    "title": "Register with an already-used username",
+    "input": "username=alice9003915 (existing), new email",
+    "expected": "Error \"Please use a different username.\"",
+    "actual": "Duplicate username rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "TC15",
+    "technique": "Error Guessing",
+    "title": "SQL-injection string in login username",
+    "input": "username=' OR '1'='1' --, password=x",
+    "expected": "Login fails with \"Invalid username or password\"; no server error",
+    "actual": "Injection treated as plain text, login refused",
+    "status": "PASS"
+  },
+  {
+    "id": "TC16",
+    "technique": "Error Guessing",
+    "title": "XSS payload in post body is escaped",
+    "input": "<script>document.title=\"XSS\"</script>",
+    "expected": "Payload shown as text; page title not changed to \"XSS\"",
+    "actual": "Script rendered as inert text (HTML-escaped)",
+    "status": "PASS"
+  },
+  {
+    "id": "TC17",
+    "technique": "Error Guessing",
+    "title": "Register with a 1-character password (weak password)",
+    "input": "username=weak9003915, password=\"a\"",
+    "expected": "Rejected by a password-policy check (e.g. minimum length), stays on /auth/register",
+    "actual": "AssertionError: weak password was ACCEPTED (no password policy)",
+    "status": "FAIL"
+  },
+  {
+    "id": "TC18",
+    "technique": "Boundary Value Analysis",
+    "title": "Register with a 200-character username (exceeds DB column size 64)",
+    "input": "username = 200 x \"u\"",
+    "expected": "Rejected with a validation error (model column is String(64))",
+    "actual": "AssertionError: 200-char username was ACCEPTED (no max-length validation)",
+    "status": "FAIL"
+  }
+]

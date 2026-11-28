@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="microblog API - SQE Assignment 3" tests="13" time="1.487">
+  <testsuite name="TC-API-01 POST create user (positive)" id="167f590a-d97e-4b94-adbc-727fb4825654" timestamp="2026-11-28T15:00:08.146Z" tests="5" failures="0" errors="0" time="0.879">
+    <testcase name="201 Created" time="0.879" classname="TcApi01PostCreateUserPositive"/>
+    <testcase name="username echoed" time="0.879" classname="TcApi01PostCreateUserPositive"/>
+    <testcase name="id is number" time="0.879" classname="TcApi01PostCreateUserPositive"/>
+    <testcase name="password not leaked" time="0.879" classname="TcApi01PostCreateUserPositive"/>
+    <testcase name="Location header present" time="0.879" classname="TcApi01PostCreateUserPositive"/>
+  </testsuite>
+  <testsuite name="TC-API-02 POST duplicate username (negative)" id="f1c4014f-c884-48a7-b197-0f929bdbfdd7" timestamp="2026-11-28T15:00:08.146Z" tests="2" failures="0" errors="0" time="0.053">
+    <testcase name="400 Bad Request" time="0.053" classname="TcApi02PostDuplicateUsernameNegative"/>
+    <testcase name="message mentions username" time="0.053" classname="TcApi02PostDuplicateUsernameNegative"/>
+  </testsuite>
+  <testsuite name="TC-API-03 POST token with Basic auth" id="7453e065-a0b0-482f-b11e-5db9781040f5" timestamp="2026-11-28T15:00:08.146Z" tests="2" failures="0" errors="0" time="0.142">
+    <testcase name="200 OK" time="0.142" classname="TcApi03PostTokenWithBasicAuth"/>
+    <testcase name="token is 32 chars" time="0.142" classname="TcApi03PostTokenWithBasicAuth"/>
+  </testsuite>
+  <testsuite name="TC-API-04 POST token wrong password (negative)" id="0e1c073a-10e8-4785-a2ae-bdac832a1914" timestamp="2026-11-28T15:00:08.146Z" tests="1" failures="0" errors="0" time="0.143">
+    <testcase name="401 Unauthorized" time="0.143" classname="TcApi04PostTokenWrongPasswordNegative"/>
+  </testsuite>
+  <testsuite name="TC-API-05 GET user by id" id="2953040e-8df5-4e79-8115-48217f6982a1" timestamp="2026-11-28T15:00:08.146Z" tests="4" failures="0" errors="0" time="0.018">
+    <testcase name="200 OK" time="0.018" classname="TcApi05GetUserById"/>
+    <testcase name="id matches" time="0.018" classname="TcApi05GetUserById"/>
+    <testcase name="counts start at zero" time="0.018" classname="TcApi05GetUserById"/>
+    <testcase name="_links.self correct" time="0.018" classname="TcApi05GetUserById"/>
+  </testsuite>
+  <testsuite name="TC-API-06 PUT update about_me" id="9789ec73-a95c-4d2c-8ee7-0afa9aa1fd0a" timestamp="2026-11-28T15:00:08.146Z" tests="2" failures="0" errors="0" time="0.051">
+    <testcase name="200 OK" time="0.051" classname="TcApi06PutUpdateAboutMe"/>
+    <testcase name="about_me updated" time="0.051" classname="TcApi06PutUpdateAboutMe"/>
+  </testsuite>
+  <testsuite name="TC-API-07 GET user without token (negative)" id="ca3e7e91-b59e-4418-947a-6d7528f3caf1" timestamp="2026-11-28T15:00:08.146Z" tests="1" failures="0" errors="0" time="0.014">
+    <testcase name="401 Unauthorized" time="0.014" classname="TcApi07GetUserWithoutTokenNegative"/>
+  </testsuite>
+  <testsuite name="TC-API-08 GET non-existent user (negative)" id="2550e04a-d66d-40ab-83fe-89f13fd892ea" timestamp="2026-11-28T15:00:08.146Z" tests="1" failures="0" errors="0" time="0.026">
+    <testcase name="404 Not Found" time="0.026" classname="TcApi08GetNonExistentUserNegative"/>
+  </testsuite>
+  <testsuite name="TC-API-09 GET users list with pagination" id="b08282fd-81ae-4c33-b33e-27be547d05ee" timestamp="2026-11-28T15:00:08.146Z" tests="3" failures="0" errors="0" time="0.026">
+    <testcase name="200 OK" time="0.026" classname="TcApi09GetUsersListWithPagination"/>
+    <testcase name="items is array of max 1" time="0.026" classname="TcApi09GetUsersListWithPagination"/>
+    <testcase name="_meta.per_page = 1" time="0.026" classname="TcApi09GetUsersListWithPagination"/>
+  </testsuite>
+  <testsuite name="DEFECT-CHECK-A PUT invalid email should be rejected" id="6d08c960-68d2-4137-bcb9-14954bce4db2" timestamp="2026-11-28T15:00:08.146Z" tests="1" failures="1" errors="0" time="0.028">
+    <testcase name="invalid email rejected with 400" time="0.028" classname="DefectCheckAPutInvalidEmailShouldBeRejected">
+      <failure type="AssertionFailure" message="expected response to have status code 400 but got 200">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 9b255c7c-4557-4789-9086-f1ac97f09f60.]]>
+        <![CDATA[Collection name: microblog API - SQE Assignment 3.]]>
+        <![CDATA[Request name: DEFECT-CHECK-A PUT invalid email should be rejected.]]>
+        <![CDATA[Test description: invalid email rejected with 400.]]>
+        <![CDATA[Error message: expected response to have status code 400 but got 200.]]>
+        <![CDATA[Stacktrace: AssertionError: expected response to have status code 400 but got 200
+   at Object.eval sandbox-script.js:1:10).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="DEFECT-CHECK-B POST JSON null body should be 400 not 500" id="4ed46808-0e73-4184-ba89-795d55d99623" timestamp="2026-11-28T15:00:08.146Z" tests="1" failures="1" errors="0" time="0.047">
+    <testcase name="400 Bad Request (not 500)" time="0.047" classname="DefectCheckBPostJsonNullBodyShouldBe400Not500">
+      <failure type="AssertionFailure" message="expected response to have status code 400 but got 500">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 9b255c7c-4557-4789-9086-f1ac97f09f60.]]>
+        <![CDATA[Collection name: microblog API - SQE Assignment 3.]]>
+        <![CDATA[Request name: DEFECT-CHECK-B POST JSON null body should be 400 not 500.]]>
+        <![CDATA[Test description: 400 Bad Request (not 500).]]>
+        <![CDATA[Error message: expected response to have status code 400 but got 500.]]>
+        <![CDATA[Stacktrace: AssertionError: expected response to have status code 400 but got 500
+   at Object.eval sandbox-script.js:1:11).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="TC-API-10 DELETE token (revoke)" id="31bc29db-7fb8-411b-afbb-f45b042067cf" timestamp="2026-11-28T15:00:08.146Z" tests="1" failures="0" errors="0" time="0.051">
+    <testcase name="204 No Content" time="0.051" classname="TcApi10DeleteTokenRevoke"/>
+  </testsuite>
+  <testsuite name="TC-API-11 GET with revoked token (negative)" id="a2839ef5-1c3a-402f-a40a-7e214694dd34" timestamp="2026-11-28T15:00:08.146Z" tests="1" failures="0" errors="0" time="0.009">
+    <testcase name="401 after revoke" time="0.009" classname="TcApi11GetWithRevokedTokenNegative"/>
+  </testsuite>
+</testsuites>

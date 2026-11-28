@@ -1,0 +1,20 @@
+[2026-11-28T15:16:43.916Z] Base URL: http://localhost:5000  run-id: 9003915
+[2026-11-28T15:16:57.463Z] TC01 [Equivalence Partitioning] PASS - Register with valid data => Success message shown, redirected to /auth/login
+[2026-11-28T15:17:10.150Z] TC02 [Equivalence Partitioning] PASS - Register with invalid email format => Validation error shown, user not created
+[2026-11-28T15:17:18.955Z] TC03 [Equivalence Partitioning] PASS - Register with mismatching passwords => Mismatch error shown
+[2026-11-28T15:17:31.986Z] TC04 [Boundary Value Analysis] PASS - Post of exactly 140 characters (upper boundary) => Post accepted
+[2026-11-28T15:17:43.063Z] TC05 [Boundary Value Analysis] PASS - Post of 141 characters (just above upper boundary) => Server-side length validation error shown
+[2026-11-28T15:17:54.594Z] TC06 [Boundary Value Analysis] PASS - Empty post (0 characters, below lower boundary) => Post not created (blocked by HTML5 required validation)
+[2026-11-28T15:18:04.111Z] TC07 [Decision Table] PASS - Login: valid username + valid password (Rule R1) => Logged in, home page shown
+[2026-11-28T15:18:12.094Z] TC08 [Decision Table] PASS - Login: valid username + wrong password (Rule R2) => Rejected with error message
+[2026-11-28T15:18:21.329Z] TC09 [Decision Table] PASS - Login: unknown username (Rule R3) => Rejected with error message
+[2026-11-28T15:18:30.741Z] TC10 [Decision Table] PASS - Login: empty username, valid password (Rule R4) => Server-side required-field error shown
+[2026-11-28T15:18:39.408Z] TC11 [State Transition] PASS - Logged-out -> protected page redirects to login => Redirected to login with next param
+[2026-11-28T15:18:49.925Z] TC12 [State Transition] PASS - Logged-in -> logout -> protected page blocked again => Session ended; protected page redirected to login
+[2026-11-28T15:19:06.948Z] TC13 [Scenario-Based] PASS - End-to-end: register -> login -> post -> follow user => Follow succeeded and followed user post visible in feed
+[2026-11-28T15:19:22.933Z] TC14 [Error Guessing] PASS - Register with an already-used username => Duplicate username rejected
+[2026-11-28T15:19:30.943Z] TC15 [Error Guessing] PASS - SQL-injection string in login username => Injection treated as plain text, login refused
+[2026-11-28T15:19:41.481Z] TC16 [Error Guessing] PASS - XSS payload in post body is escaped => Script rendered as inert text (HTML-escaped)
+[2026-11-28T15:19:50.737Z] TC17 [Error Guessing] FAIL - Register with a 1-character password (weak password) => AssertionError: weak password was ACCEPTED (no password policy)
+[2026-11-28T15:20:00.595Z] TC18 [Boundary Value Analysis] FAIL - Register with a 200-character username (exceeds DB column size 64) => AssertionError: 200-char username was ACCEPTED (no max-length validation)
+[2026-11-28T15:20:01.838Z] SUMMARY: 16/18 passed
